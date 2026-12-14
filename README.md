@@ -80,6 +80,11 @@ shortcodes.parse('(pow: 2)', {
 
 ## Changelog
 
+* 2.0.0
+  * Publish as ES module and require Node.js 22 or newer
+  * Add optional `handlers` parameter to `parse` to allow using handlers without registering them globally
+  * Fix shortcodes named like built-in object properties (e.g. `constructor`, `toString`, `__proto__`)
+  * Update dependencies
 * 1.0.0
   * Migrate to TypeScript
 * 0.0.1
@@ -87,7 +92,7 @@ shortcodes.parse('(pow: 2)', {
 
 ## License
 
-Copyright (c) 2020 [Thomas Rasshofer](https://thomasrasshofer.com/)  
+Copyright (c) 2026 [Thomas Rasshofer](https://thomasrasshofer.com/)  
 Licensed under the MIT license.
 
 See LICENSE for more info.
