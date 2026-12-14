@@ -1,11 +1,21 @@
 {
   "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
     "strict": true,
-    "target": "es5",
-    "module": "commonjs",
     "declaration": true,
-    "noImplicitAny": true,
-    "lib": ["es5", "es2015", "es6"]
+    "declarationMap": true,
+    "sourceMap": true,
+    "rootDir": ".",
+    "outDir": "dist",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true
   },
-  "include": ["./**/*.ts"]
+  "include": ["*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist", "coverage", "tests/fixtures"]
 }

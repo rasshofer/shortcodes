@@ -2,10 +2,12 @@
 
 > A simple library for creating shortcode macros to be used within content blocks
 
-[![Build Status](https://travis-ci.org/rasshofer/shortcodes.svg)](https://travis-ci.org/rasshofer/shortcodes)
-[![Dependency Status](https://david-dm.org/rasshofer/shortcodes/dev-status.svg)](https://david-dm.org/rasshofer/shortcodes)
+[![CI](https://github.com/rasshofer/shortcodes/actions/workflows/ci.yml/badge.svg)](https://github.com/rasshofer/shortcodes/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/rasshofer/shortcodes/badge.svg)](https://coveralls.io/github/rasshofer/shortcodes)
 
 ## Usage
+
+`shortcodes` requires Node.js 22 or newer and is published as an ES module (including TypeScript type definitions).
 
 ```shell
 npm install --save shortcodes
@@ -14,7 +16,7 @@ npm install --save shortcodes
 The example below shows a basic shortcode to embed a YouTube video. The actual embedment is done by the appropiate handler, called every time the shortcode is used.
 
 ```js
-const shortcodes = require('shortcodes');
+import * as shortcodes from 'shortcodes';
 
 shortcodes.add('youtube', (attrs) => {
   return `
@@ -59,14 +61,22 @@ In addition to `shortcode.add(name, callback)`, you may add entire objects (= li
 
 ```js
 shortcodes.add({
-  pow: (attrs) => Math.pow(parseInt(attrs.pow, 10), 2),
-  sqrt: (attrs) => Math.sqrt(parseInt(attrs.sqrt, 10))
+  pow: (attrs) => String(Math.pow(parseInt(attrs.pow, 10), 2)),
+  sqrt: (attrs) => String(Math.sqrt(parseInt(attrs.sqrt, 10)))
 });
 ```
 
-### `shortcode.parse(input)`
+### `shortcode.parse(input, handlers)`
 
 Searches `input` for shortcodes, filters shortcodes through their hooks, and returns the modified content with shortcodes filtered out. If there are no (or invalid) shortcode tags defined, then the content will be returned without any filtering. This might cause issues when specific shortcodes are not available but the shortcode will still show up in the post/content.
+
+By default, `parse` uses the handlers registered via `add`, which are shared across your entire process. Alternatively, you may pass an object of `handlers` to use those (and only those) for a single call instead.
+
+```js
+shortcodes.parse('(pow: 2)', {
+  pow: (attrs) => String(Math.pow(parseInt(attrs.pow, 10), 2))
+});
+```
 
 ## Changelog
 

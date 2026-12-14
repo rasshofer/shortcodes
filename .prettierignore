@@ -1,0 +1,6 @@
+dist
+coverage
+tests/__snapshots__
+tests/fixtures
+pnpm-lock.yaml
+*.md

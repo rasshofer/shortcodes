@@ -1,7 +1,4 @@
 {
-  "files.exclude": {
-    "*.{d.ts,d.ts.map,js,js.map}": true,
-    "tests/*.{d.ts,d.ts.map,js,js.map}": true
-  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true
 }

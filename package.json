@@ -10,39 +10,51 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git://github.com/rasshofer/shortcodes.git"
+    "url": "git+https://github.com/rasshofer/shortcodes.git"
   },
   "bugs": {
     "url": "https://github.com/rasshofer/shortcodes/issues"
   },
-  "main": "shortcodes.js",
-  "typings": "shortcodes.d.ts",
+  "type": "module",
+  "main": "./dist/shortcodes.js",
+  "types": "./dist/shortcodes.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/shortcodes.d.ts",
+      "default": "./dist/shortcodes.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "keywords": [
     "shortcodes",
     "macros"
   ],
-  "devDependencies": {
-    "@types/jest": "^24.9.1",
-    "@types/node": "^13.5.0",
-    "@typescript-eslint/eslint-plugin": "^2.17.0",
-    "@typescript-eslint/parser": "^2.17.0",
-    "coveralls": "^3.0.9",
-    "eslint": "^6.1.0",
-    "eslint-config-airbnb-base": "^14.0.0",
-    "eslint-config-prettier": "^6.9.0",
-    "eslint-plugin-import": "^2.20.0",
-    "eslint-plugin-prettier": "^3.1.2",
-    "jest": "^25.1.0",
-    "prettier": "^1.19.1",
-    "ts-jest": "^25.0.0",
-    "typescript": "^3.7.5"
-  },
   "scripts": {
-    "prepare": "npm run clean && npm run build",
-    "clean": "tsc --build --clean",
-    "build": "tsc --build --verbose",
-    "watch": "tsc --build --verbose --watch",
-    "test": "eslint '*.ts' 'tests/*.ts' && jest --coverage",
-    "coverage": "cat ./coverage/lcov.info | coveralls"
-  }
+    "build": "tsc --project tsconfig.build.json",
+    "clean": "tsc --build tsconfig.build.json --clean",
+    "prepare": "pnpm run clean && pnpm run build",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run lint && pnpm run typecheck && vitest run --coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }

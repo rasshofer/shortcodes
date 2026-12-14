@@ -1,6 +1,3 @@
 node_modules
 coverage
-*.d.ts
-*.d.ts.map
-*.js
-*.js.map
+dist
